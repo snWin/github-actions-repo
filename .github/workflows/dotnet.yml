@@ -24,6 +24,9 @@ jobs:
         id: step_one
         run: |
           echo "action_state=yellow" >> "$GITHUB_ENV"
+      # as action_state is environment variable, it declares it with "$GITHUB_ENV"
+      # if it is output variable, it will declare as echo "PET=DOG" >> "$GITHUB_OUTPUT"
       - name: Use the value
         id: step_two
         run: echo "$action_state"
+      
